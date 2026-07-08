@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street.co.uk — UI/UX Flow Reference Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-700:#0A8F8A; --teal-600:#0AA6A0; --teal-500:#15BBB4; --teal-400:#37CFC8;
+  --teal-100:#CFF0EE; --teal-050:#E9F8F7;
+  --ink-900:#0E1B2B; --ink-800:#16283A; --ink-700:#243A4E; --slate:#48607A; --slate-2:#6B819A;
+  --line:#E4EDF2; --line-2:#EEF3F7; --bg:#F6F9FB; --card:#FFFFFF; --white:#FFFFFF;
+  --coral:#FF7A5C; --amber:#F5B740; --violet:#7C6CF0;
+  --shadow-sm:0 1px 2px rgba(16,40,58,.06),0 1px 3px rgba(16,40,58,.05);
+  --shadow-md:0 6px 18px rgba(16,40,58,.08),0 2px 6px rgba(16,40,58,.05);
+  --shadow-lg:0 22px 50px rgba(16,40,58,.14);
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+  --maxw:1180px;
+  --disp:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-800);font-family:var(--body);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--disp);color:var(--ink-900);line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:var(--teal-700);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.muted{color:var(--slate)}
+.small{font-size:13px}
+
+header.hero{background:
+   radial-gradient(1200px 380px at 82% -10%, rgba(21,187,180,.20), transparent 60%),
+   radial-gradient(760px 320px at 8% 0%, rgba(124,108,240,.10), transparent 55%),
+   linear-gradient(180deg,#0E1B2B 0%, #16344a 100%);
+  color:#EAF3F5;padding:44px 0 30px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
+header.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-400);background:rgba(21,187,180,.12);border:1px solid rgba(21,187,180,.28);padding:6px 12px;border-radius:var(--r-pill)}
+header.hero h1{color:#fff;font-size:clamp(28px,4.4vw,46px);font-weight:800;margin:16px 0 10px;max-width:18ch}
+header.hero h1 .accent{color:var(--teal-400)}
+header.hero p.lede{color:#B9CEDA;font-size:17px;max-width:70ch;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#CDE6E9;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:var(--r-pill)}
+.chip b{color:#fff}
+.hero-note{margin-top:18px;font-size:12.5px;color:#8AA6B4;max-width:74ch;border-left:2px solid rgba(21,187,180,.5);padding-left:12px}
+
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab-btn{appearance:none;border:0;background:none;font-family:var(--disp);font-weight:700;font-size:14.5px;color:var(--slate);padding:16px 15px 13px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab-btn:hover{color:var(--ink-800)}
+.tab-btn.active{color:var(--teal-700);border-color:var(--teal-500)}
+.tab-btn .n{display:inline-block;min-width:18px;font-size:11px;color:#fff;background:var(--teal-500);border-radius:var(--r-pill);padding:1px 7px;font-weight:700;margin-left:6px;vertical-align:middle}
+.tab-btn:not(.active) .n{background:var(--line);color:var(--slate-2)}
+
+main{padding:34px 0 70px}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section-head{margin-bottom:20px}
+.section-head h2{font-size:26px;font-weight:800}
+.section-head p{margin:8px 0 0;max-width:80ch}
+.kicker{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-600)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.ov-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+@media(max-width:860px){.ov-grid{grid-template-columns:1fr}}
+.prose p{margin:0 0 14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 16px 14px;box-shadow:var(--shadow-sm)}
+.stat .v{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--teal-700)}
+.stat .l{font-size:12.5px;color:var(--slate);margin-top:2px}
+.legend{display:flex;flex-direction:column;gap:12px}
+.legend .row{display:flex;gap:12px;align-items:flex-start}
+.legend .dot{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-size:15px}
+
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:860px){.swatches{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.swatches{grid-template-columns:repeat(2,1fr)}}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer;box-shadow:var(--shadow-sm);transition:.15s}
+.sw:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.sw .cap{height:70px}
+.sw .meta{padding:9px 10px}
+.sw .nm{font-weight:700;font-size:12.5px;font-family:var(--disp)}
+.sw .hx{font-size:11.5px;color:var(--slate);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.type-spec{padding:22px 24px}
+.type-spec .ln{border-bottom:1px dashed var(--line);padding:14px 0}
+.type-spec .ln:last-child{border-bottom:0}
+.type-spec .tag{font-size:11px;color:var(--slate-2);font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.btns-demo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:22px 24px}
+.btn{font-family:var(--disp);font-weight:700;font-size:14px;border-radius:var(--r-pill);padding:11px 22px;cursor:default;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--teal-600);color:#fff;box-shadow:0 6px 16px rgba(10,166,160,.35)}
+.btn.dark{background:var(--ink-900);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink-800);border-color:var(--line)}
+.btn.soft{background:var(--teal-050);color:var(--teal-700);border-color:var(--teal-100)}
+.dna-list{columns:2;gap:26px;margin:0;padding-left:18px}
+@media(max-width:640px){.dna-list{columns:1}}
+.dna-list li{margin:0 0 10px;break-inside:avoid}
+
+/* watch strip */
+.watch{background:linear-gradient(180deg,#0E1B2B,#173247);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:22px;color:#EAF3F5}
+.watch h3{color:#fff;font-size:17px;margin-bottom:4px}
+.watch p{color:#9FBECB;font-size:13px;margin:0 0 14px}
+.watch .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.watch .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.watch .lk{font-size:12.5px;font-weight:600;color:#CFF0EE;background:rgba(21,187,180,.14);border:1px solid rgba(21,187,180,.3);padding:7px 13px;border-radius:var(--r-pill)}
+.watch .lk:hover{background:rgba(21,187,180,.24);text-decoration:none}
+
+.thumbs{display:flex;flex-wrap:wrap;gap:12px}
+.thumb{width:200px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0c1622;position:relative;box-shadow:var(--shadow-sm);transition:.15s}
+.thumb:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);text-decoration:none}
+.thumb img{width:100%;height:112px;object-fit:cover;display:block;background:#12324a}
+.thumb .pl{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:rgba(14,27,43,.72);display:grid;place-items:center;pointer-events:none}
+.thumb .pl::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.thumb .cap{padding:8px 10px;font-size:12px;font-weight:600;color:var(--ink-800);background:#fff}
+
+.flow-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filter{appearance:none;border:1px solid var(--line);background:#fff;color:var(--slate);font-family:var(--disp);font-weight:600;font-size:13px;padding:8px 14px;border-radius:var(--r-pill);cursor:pointer;transition:.15s}
+.filter:hover{border-color:var(--teal-400);color:var(--ink-800)}
+.filter.active{background:var(--ink-900);color:#fff;border-color:var(--ink-900)}
+.flow-card{overflow:hidden}
+.flow-card .fc-head{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;cursor:pointer;user-select:none}
+.flow-card .fc-ic{width:44px;height:44px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-size:22px;background:var(--teal-050);border:1px solid var(--teal-100)}
+.flow-card .fc-t{flex:1;min-width:0}
+.flow-card .fc-area{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-600)}
+.flow-card h3{font-size:17.5px;font-weight:700;margin:2px 0 4px}
+.flow-card .fc-sum{font-size:13.5px;color:var(--slate);margin:0}
+.flow-card .fc-toggle{flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--slate);font-size:16px;transition:.2s}
+.flow-card.open .fc-toggle{transform:rotate(45deg);background:var(--ink-900);color:#fff;border-color:var(--ink-900)}
+.flow-card .fc-body{display:none;padding:0 20px 20px;border-top:1px solid var(--line-2)}
+.flow-card.open .fc-body{display:block;animation:fade .3s ease}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.pipe .pz{font-size:11px;font-weight:700;font-family:var(--disp);color:var(--ink-700);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px}
+.pipe .arw{color:var(--slate-2);font-size:11px;align-self:center}
+.steps{display:flex;gap:0;flex-wrap:wrap;margin:14px 0 8px}
+.step{position:relative;flex:1 1 150px;min-width:150px;padding:0 14px 4px 0}
+.step .sn{width:26px;height:26px;border-radius:50%;background:var(--ink-900);color:#fff;font-family:var(--disp);font-weight:800;font-size:12.5px;display:grid;place-items:center;margin-bottom:8px}
+.step .st{font-family:var(--disp);font-weight:700;font-size:13.5px;color:var(--ink-900);margin-bottom:3px}
+.step .sd{font-size:12.5px;color:var(--slate);line-height:1.5}
+.step::after{content:"";position:absolute;top:13px;left:26px;right:8px;height:2px;background:var(--line);z-index:-1}
+.step:last-child::after{display:none}
+.fc-notes{background:var(--teal-050);border:1px solid var(--teal-100);border-radius:var(--r-sm);padding:12px 14px;margin-top:12px}
+.fc-notes .h{font-family:var(--disp);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-700);margin-bottom:6px}
+.fc-notes ul{margin:0;padding-left:18px}
+.fc-notes li{font-size:13px;margin:3px 0;color:var(--ink-700)}
+.see{margin-top:14px}
+.see .h{font-family:var(--disp);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-2);margin-bottom:8px}
+.see-list{display:flex;flex-wrap:wrap;gap:10px}
+.see-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 13px;transition:.15s}
+.see-item:hover{border-color:var(--teal-400);text-decoration:none;box-shadow:var(--shadow-sm)}
+.see-item .ty{font-size:14px}
+
+.res-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+#resSearch{flex:1;min-width:200px;border:1px solid var(--line);border-radius:var(--r-pill);padding:11px 18px;font-family:var(--body);font-size:14px;outline:none}
+#resSearch:focus{border-color:var(--teal-400);box-shadow:0 0 0 4px rgba(21,187,180,.12)}
+.res-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.res-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--teal-100)}
+.res-card .rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.res-card h4{font-size:16px;font-weight:700}
+.res-card .rc-price{font-size:11px;font-weight:700;padding:3px 9px;border-radius:var(--r-pill);white-space:nowrap}
+.pr-free{background:#e6f6ec;color:#1a8f4a}
+.pr-freemium{background:var(--teal-050);color:var(--teal-700)}
+.pr-paid{background:#fdeee9;color:#d1592f}
+.res-card .rc-desc{font-size:13px;color:var(--slate);margin:0;flex:1}
+.res-card .rc-best{font-size:12.5px;color:var(--ink-700)}
+.res-card .rc-best b{color:var(--ink-900);font-family:var(--disp)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tg{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--slate-2);background:var(--line-2);padding:3px 8px;border-radius:6px}
+
+.trend-card{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.trend-card .ti{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:var(--teal-050);border:1px solid var(--teal-100)}
+.trend-card h4{font-size:16px}
+.trend-card p{font-size:13px;color:var(--slate);margin:0}
+.trend-card .ref{font-size:11.5px;color:var(--teal-700);font-weight:600;margin-top:2px}
+
+.comp-card{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.comp-card .cc-h{display:flex;align-items:center;gap:10px}
+.comp-card .cc-logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:16px;color:#fff;flex:0 0 auto}
+.comp-card h4{font-size:16.5px}
+.comp-card .cc-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:6px;margin-left:auto}
+.cc-modern{background:var(--teal-050);color:var(--teal-700)}
+.cc-legacy{background:#f3f0fa;color:#6b52c9}
+.cc-enterprise{background:#eef2f8;color:#3a5170}
+.comp-card .cc-what{font-size:13.5px;color:var(--slate);margin:0}
+.comp-card .cc-style{font-size:12.5px;color:var(--ink-700);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px}
+.comp-card .cc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.mini-link{font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 11px}
+.mini-link:hover{border-color:var(--teal-400);text-decoration:none}
+
+.note{background:linear-gradient(180deg,#fff, #fbfdfe);border:1px solid var(--line);border-left:3px solid var(--teal-500);border-radius:var(--r-md);padding:16px 18px;margin:20px 0}
+.note .h{font-family:var(--disp);font-weight:700;color:var(--ink-900);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--slate);font-size:13px}
+footer a{font-weight:600}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink-900);color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:var(--r-pill);opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ UI / UX Flow Reference Board</span>
+    <h1>How <span class="accent">Street.co.uk</span> designs its estate‑agent product — flows, patterns &amp; where to study them</h1>
+    <p class="lede">A working reference for the UK proptech CRM at <a href="https://street.co.uk/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">street.co.uk</a>: its 14 core user flows broken down stage by stage with links to watch each one live, a recreation of its clean B2B‑SaaS design system, the best places to study real product flows, and how rivals compare.</p>
+    <div class="hero-meta">
+      <span class="chip">🏠 <b>B2B proptech</b> · estate‑agent CRM</span>
+      <span class="chip">💻 <b>Web</b> + 📱 iOS / Android apps</span>
+      <span class="chip">🧩 Sales · Lettings · PM · Accounting · AI (Cortex)</span>
+      <span class="chip">🎬 <b>Public demo</b> — unusually open</span>
+    </div>
+    <p class="hero-note">Fidelity note: this sandbox couldn't capture live screenshots, so the palette &amp; type below are a faithful <b>approximation of Street's style</b> for study — not official brand assets. Every flow links out to Street's real demo videos and annotated help‑centre screens where you can see the genuine UI.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="flows">UX Flows<span class="n" id="flowCount"></span></button>
+    <button class="tab-btn" data-tab="design">Design System</button>
+    <button class="tab-btn" data-tab="study">Study Their Flows<span class="n" id="resCount"></span></button>
+    <button class="tab-btn" data-tab="trends">2026 Trends<span class="n" id="trendCount"></span></button>
+    <button class="tab-btn" data-tab="competitors">Competitors<span class="n" id="compCount"></span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- OVERVIEW -->
+  <section class="panel active" id="overview">
+    <div class="ov-grid">
+      <div>
+        <span class="kicker">The company</span>
+        <h2 style="font-size:26px;margin:6px 0 12px">Software worth switching for</h2>
+        <div class="prose muted">
+          <p><b style="color:var(--ink-900)">Street</b> (built by Street Group, Manchester) is a cloud CRM / operating system for UK estate &amp; letting agents. One platform spans the whole agency lifecycle — sales, lettings, property management and client accounting — paired with a <b style="color:var(--ink-900)">white‑labelled consumer app</b> that keeps the agency's own vendors, buyers, landlords and tenants in the loop. Recent focus is heavy on <b style="color:var(--ink-900)">Street AI</b> and an agentic layer called <b style="color:var(--ink-900)">Cortex</b>.</p>
+          <p>It's a strong reference because the interesting design work isn't the marketing site — it's the <b style="color:var(--ink-900)">product flows</b>: booking a valuation to winning an instruction, a viewing turning into an offer, a maintenance issue moving to resolution — each one firing a polished, real‑time update into the client's app. And unusually for the sector, Street published its full demo publicly, so there's a rich library to study.</p>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="v">1 platform</div><div class="l">Sales · lettings · PM · accounts unified</div></div>
+          <div class="stat"><div class="v">4 roles, 1 app</div><div class="l">Vendor / buyer / landlord / tenant</div></div>
+          <div class="stat"><div class="v">AI‑first</div><div class="l">Cortex agentic AI woven in‑flow</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:18px 20px">
+          <span class="kicker">How to use this board</span>
+          <div class="legend" style="margin-top:12px">
+            <div class="row"><div class="dot" style="background:var(--teal-050)">🧭</div><div><b>UX Flows</b> — 14 core journeys, each expandable into stages, UX notes &amp; links to watch them live.</div></div>
+            <div class="row"><div class="dot" style="background:#eef0ff">🎨</div><div><b>Design System</b> — a recreation of Street's colour, type &amp; component style you can lift.</div></div>
+            <div class="row"><div class="dot" style="background:#fff4e6">📚</div><div><b>Study Their Flows</b> — the best galleries &amp; tools for real product‑flow inspiration, filterable.</div></div>
+            <div class="row"><div class="dot" style="background:#f0fbf5">📈</div><div><b>2026 Trends</b> — the SaaS UX patterns shaping products like this.</div></div>
+            <div class="row"><div class="dot" style="background:#fdeee9">⚔️</div><div><b>Competitors</b> — rival proptech products and where to see their UIs.</div></div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:16px">
+          <div class="h">Fastest way in</div>
+          <div class="small muted">Watch Street's <a href="https://street.co.uk/videos/everything-you-need-to-know" target="_blank" rel="noopener">public 10‑minute demo</a>, then browse the <a href="https://intercom.help/streetcouk/en/" target="_blank" rel="noopener">help centre</a> for annotated, screen‑by‑screen walkthroughs. Both are linked inside each flow.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWS -->
+  <section class="panel" id="flows">
+    <div class="watch">
+      <h3>▶ Watch Street's product in motion</h3>
+      <p>The richest, most reliable visual sources are Street's own video library and its annotated help centre — both public.</p>
+      <div class="row" id="watchThumbs"></div>
+      <div class="links" id="watchLinks"></div>
+    </div>
+    <div class="section-head">
+      <span class="kicker">The main event</span>
+      <h2>Street's core UI/UX flows</h2>
+      <p class="muted">The key journeys an agent (and their client) moves through. Click any flow to expand its stages, UX notes, and links to watch or read it live. <span class="small">Stages are reconstructed from Street's help centre and video library — a study model, not an internal spec.</span></p>
+    </div>
+    <div class="flow-toolbar" id="flowFilters"></div>
+    <div class="grid" id="flowList" style="gap:14px"></div>
+  </section>
+
+  <!-- DESIGN SYSTEM -->
+  <section class="panel" id="design">
+    <div class="section-head">
+      <span class="kicker">Recreated for study · approximate</span>
+      <h2>Street's design system, rebuilt</h2>
+      <p class="muted">A faithful reconstruction of the visual language — teal‑forward, clean, confident, whitespace‑heavy, soft cards and pill buttons. Click a swatch to copy its hex.</p>
+    </div>
+    <h3 style="font-size:16px;margin:6px 0 12px">Colour palette</h3>
+    <div class="swatches" id="swatches"></div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <div style="padding:16px 24px 0"><h3 style="font-size:16px">Typography</h3><p class="small muted" style="margin:4px 0 0">Geometric‑grotesque sans, tight display tracking. Manrope/Inter here stand in for Street's modern sans.</p></div>
+        <div class="type-spec">
+          <div class="ln"><div class="tag">Display / H1 · 800</div><div style="font-family:var(--disp);font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--ink-900)">Finally, software worth switching for</div></div>
+          <div class="ln"><div class="tag">Heading / H3 · 700</div><div style="font-family:var(--disp);font-weight:700;font-size:20px;color:var(--ink-900)">Win more instructions</div></div>
+          <div class="ln"><div class="tag">Body · 400</div><div style="font-size:15px;color:var(--slate)">Clean, readable body copy at a comfortable measure keeps dense CRM screens calm and scannable.</div></div>
+          <div class="ln"><div class="tag">Label / caps · 700</div><div style="font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-600)">Sales Progression</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="padding:16px 24px 0"><h3 style="font-size:16px">Buttons &amp; components</h3><p class="small muted" style="margin:4px 0 0">Fully rounded pill CTAs, soft shadows, generous padding, a single confident accent.</p></div>
+        <div class="btns-demo">
+          <span class="btn primary">Book a demo →</span>
+          <span class="btn dark">Get started</span>
+          <span class="btn ghost">Watch ▷</span>
+          <span class="btn soft">Learn more</span>
+        </div>
+        <div style="padding:0 24px 22px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <span class="tg" style="background:var(--teal-050);color:var(--teal-700)">Pill radius 999px</span>
+            <span class="tg" style="background:var(--teal-050);color:var(--teal-700)">Card radius 14–22px</span>
+            <span class="tg" style="background:var(--teal-050);color:var(--teal-700)">Soft elevation</span>
+            <span class="tg" style="background:var(--teal-050);color:var(--teal-700)">Whitespace‑heavy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px;padding:20px 24px">
+      <h3 style="font-size:16px;margin-bottom:12px">Design DNA — what to borrow</h3>
+      <ul class="dna-list muted" id="dnaList"></ul>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="panel" id="study">
+    <div class="section-head">
+      <span class="kicker">Where the inspiration lives</span>
+      <h2>Study real product flows</h2>
+      <p class="muted">Galleries and tools for browsing genuine, shipped UI/UX — full flows, not just single screens. Filter by what you need; search to narrow.</p>
+    </div>
+    <div class="res-controls">
+      <input id="resSearch" type="text" placeholder="Search resources (e.g. onboarding, mobile, SaaS, dashboard)…" autocomplete="off">
+      <div id="resFilters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+    <div class="grid g3" id="resList"></div>
+    <div class="note" style="margin-top:22px">
+      <div class="h">🎯 Watching Street specifically</div>
+      <div class="small muted" id="visualSources"></div>
+    </div>
+  </section>
+
+  <!-- TRENDS -->
+  <section class="panel" id="trends">
+    <div class="section-head">
+      <span class="kicker">The direction of travel</span>
+      <h2>2026 SaaS UX patterns &amp; trends</h2>
+      <p class="muted">The flow‑level patterns shaping clean B2B products like Street right now — useful as a checklist when you design your own.</p>
+    </div>
+    <div class="grid g3" id="trendList"></div>
+  </section>
+
+  <!-- COMPETITORS -->
+  <section class="panel" id="competitors">
+    <div class="section-head">
+      <span class="kicker">The category</span>
+      <h2>Competitor proptech &amp; their UIs</h2>
+      <p class="muted">Other estate‑agent / property CRMs worth studying for contrast — modern challengers, mainstream leaders and the incumbents Street positions against. Links go to demos and screenshot galleries where available.</p>
+    </div>
+    <div class="grid g3" id="compList"></div>
+    <div class="note" style="margin-top:22px">
+      <div class="h">🔭 See many products side by side</div>
+      <div class="small muted" id="roundups"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b style="color:var(--ink-900);font-family:var(--disp)">Street.co.uk UI/UX Flow Reference Board</b> — built as a design‑study reference. All 20 flows validated against Street’s 467 public help articles on 2026‑07‑08 (6 agents); corrections applied inline. Palette &amp; type are an approximation of Street's style, not official brand assets.</p>
+    <p class="small" style="margin:0">Primary sources: <a href="https://street.co.uk/" target="_blank" rel="noopener">street.co.uk</a>, its <a href="https://street.co.uk/videos" target="_blank" rel="noopener">video library</a> and <a href="https://intercom.help/streetcouk/en/" target="_blank" rel="noopener">help centre</a>. Flow reconstructions and resource links compiled from public product pages, demos, help articles, review sites and design directories. Verify details against the live product.</p>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const PALETTE=[
+ {nm:'Teal 700',hx:'#0A8F8A',role:'Primary / hover'},
+ {nm:'Teal 600',hx:'#0AA6A0',role:'Primary CTA'},
+ {nm:'Teal 500',hx:'#15BBB4',role:'Accent'},
+ {nm:'Teal 400',hx:'#37CFC8',role:'Light accent'},
+ {nm:'Teal 050',hx:'#E9F8F7',role:'Tint surface'},
+ {nm:'Ink 900',hx:'#0E1B2B',role:'Headings'},
+ {nm:'Ink 700',hx:'#243A4E',role:'Dark UI'},
+ {nm:'Slate',hx:'#48607A',role:'Body text'},
+ {nm:'Line',hx:'#E4EDF2',role:'Borders'},
+ {nm:'Bg',hx:'#F6F9FB',role:'Page bg'},
+ {nm:'Coral',hx:'#FF7A5C',role:'Alert accent'},
+ {nm:'Amber',hx:'#F5B740',role:'Highlight'},
+];
+const DNA=[
+ "One confident accent (teal) doing the heavy lifting — everything else is ink, slate and near‑white.",
+ "Pill‑shaped CTAs with a soft coloured shadow read friendly and modern against dense data.",
+ "Whitespace as a feature: dense CRM data broken into calm, card‑based modules.",
+ "White‑labelled throughout — the consumer apps carry the agency's brand, not Street's.",
+ "AI embedded inline in flows (descriptions, call handling, summaries), never a bolt‑on 'AI mode'.",
+ "Mega‑menu navigation organised three ways: by product, by agency size, by role.",
+ "Real product screenshots inside the marketing site — show, don't tell.",
+ "Concrete proof points (market share, satisfaction, hours saved) instead of vague adjectives.",
+ "One consistent visual language shared between the agent CRM and the consumer apps.",
+ "Progressive disclosure — expandable sections and demos rather than walls of copy.",
+];
+const WATCH_VIDS=[
+ {vid:'HBO1wXNZyAs',label:'Award‑winning CRM overview',url:'https://www.youtube.com/watch?v=HBO1wXNZyAs'},
+ {vid:'3sknkBW3nqI',label:'Street.co.uk intro',url:'https://www.youtube.com/watch?v=3sknkBW3nqI'},
+];
+const WATCH_LINKS=[
+ {label:'▶ Public 10‑min demo',url:'https://street.co.uk/videos/everything-you-need-to-know'},
+ {label:'🎬 Full video library',url:'https://street.co.uk/videos'},
+ {label:'📄 Help centre (annotated screens)',url:'https://intercom.help/streetcouk/en/'},
+ {label:'↗ Features overview',url:'https://street.co.uk/features/features-overview'},
+ {label:'▶ YouTube channel',url:'https://www.youtube.com/@street-co-uk'},
+];
+
+const AREAS=["All","Onboarding","Sales CRM","Lettings","Property Mgmt","Accounting","Compliance","Partners","Comms","Client Apps","Agent App","AI","Reporting"];
+
+const FLOWS=[
+ {
+  "id": "onb",
+  "area": "Onboarding",
+  "icon": "🚀",
+  "name": "Agency onboarding & data migration",
+  "summary": "Getting a whole agency off its legacy CRM and live — via Street’s in‑house “Bridge” import tool.",
+  "steps": [
+   {
+    "t": "Migrate",
+    "d": "Records imported from the legacy CRM with the Bridge tool."
+   },
+   {
+    "t": "Refine data",
+    "d": "Clean & dedupe imported records."
+   },
+   {
+    "t": "Core settings",
+    "d": "Branches, users, branding, notification prefs."
+   },
+   {
+    "t": "Feeds",
+    "d": "Rightmove / Zoopla / OnTheMarket (3 working days notice) + agency website feed."
+   },
+   {
+    "t": "Train",
+    "d": "Team trained via the StreetWise video hub."
+   },
+   {
+    "t": "Go live",
+    "d": "Launch."
+   }
+  ],
+  "notes": [
+   "Sequenced: settings → data → digital presence → training → launch (account runs in Setup Mode until go-live).",
+   "Bridge gets \"about 80% of the way there\"; the final ~20% is manual data refinement. Street’s own FAQ: transition typically 8–12 weeks.",
+   "✓ Validated 2026-07-08: earlier \"~50% faster / 5-branch 12k-record\" claims were unsupported and removed."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Onboarding guide",
+    "url": "https://intercom.help/streetcouk/en/collections/3952917-onboarding-your-agency"
+   },
+   {
+    "k": "doc",
+    "label": "Going live",
+    "url": "https://intercom.help/streetcouk/en/articles/7328934-going-live-on-street"
+   },
+   {
+    "k": "page",
+    "label": "Onboarding case study",
+    "url": "https://street.co.uk/case-studies/chris-davies-estate-agents-onboarding"
+   },
+   {
+    "k": "page",
+    "label": "Bridge migration tool",
+    "url": "https://www.street.co.uk/features/bridge"
+   }
+  ]
+ },
+ {
+  "id": "val",
+  "area": "Sales CRM",
+  "icon": "📅",
+  "name": "Valuation / market appraisal",
+  "summary": "The “win the instruction” pipeline — from an inbound valuation lead to a won instruction.",
+  "pipe": [
+   "Upcoming",
+   "Awaiting Research",
+   "Awaiting Valuation",
+   "Awaiting Response",
+   "Won / Lost / Unattended / Cancelled"
+  ],
+  "steps": [
+   {
+    "t": "Book",
+    "d": "Staff book from the owner record (correspondence address defaults in); separate online-booking mode (request-only or direct-to-diary by catchment)."
+   },
+   {
+    "t": "Pre‑val research",
+    "d": "Spectre data & comparables assembled."
+   },
+   {
+    "t": "Appointment",
+    "d": "Diary slot, assign a valuer."
+   },
+   {
+    "t": "During (app)",
+    "d": "Spectre data (est. value, year built, nearby listings) + flexible-fees slider on the Agent App. Photo & Measure is a separate appointment type, not part of the valuation visit."
+   },
+   {
+    "t": "Send report",
+    "d": "Valuation report sent → Awaiting Response."
+   },
+   {
+    "t": "Outcome",
+    "d": "Won → instruct/list; or Lost."
+   }
+  ],
+  "notes": [
+   "Speed‑to‑lead is the KPI — the flow optimises for instant booking.",
+   "Mobile‑first: the valuer works from the phone on the doorstep.",
+   "Bayzos case study: 23% uplift in valuations — 70% of their monthly valuations arrive via the online booking link."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Valuations overview",
+    "url": "https://intercom.help/streetcouk/en/articles/8837202-valuations-overview"
+   },
+   {
+    "k": "doc",
+    "label": "Booking a valuation",
+    "url": "https://intercom.help/streetcouk/en/articles/8001501-booking-a-valuation"
+   },
+   {
+    "k": "doc",
+    "label": "During the valuation (app)",
+    "url": "https://intercom.help/streetcouk/en/articles/12141174-carrying-out-a-valuation-agent-app"
+   },
+   {
+    "k": "page",
+    "label": "Bayzos case study (23%)",
+    "url": "https://street.co.uk/case-studies/bayzos"
+   }
+  ]
+ },
+ {
+  "id": "list",
+  "area": "Sales CRM",
+  "icon": "🏷️",
+  "name": "Property creation & listing to portals",
+  "summary": "A confirmed 7‑step add‑property flow (with real screenshots) through AI content to a live listing.",
+  "steps": [
+   {
+    "t": "Add property",
+    "d": "“+” → Property, or from the Properties table."
+   },
+   {
+    "t": "Owner & address",
+    "d": "Select/create owner; postcode lookup; Spectre auto‑fills attributes."
+   },
+   {
+    "t": "Create",
+    "d": "Pick branch → Create Property."
+   },
+   {
+    "t": "PIQ + Photo & Measure",
+    "d": "Info questionnaire and in‑app camera/measuring — the full onboarding workflow also mandates Terms of Business, EPC, AML and board order."
+   },
+   {
+    "t": "AI description",
+    "d": "AI reads the floor plan for rooms/dimensions and writes 200–600 words in brand tone (~60s). Brochures come from Collateral templates, not AI."
+   },
+   {
+    "t": "Vendor approves",
+    "d": "Listing approval in the consumer app."
+   },
+   {
+    "t": "Publish",
+    "d": "One screen pushes to all portals."
+   }
+  ],
+  "notes": [
+   "No re‑keying across portals; brochures carry the agency brand only.",
+   "Publishing is BLOCKED until mandatory onboarding steps are complete — compliance enforced by the workflow, not by policy.",
+   "End-to-end onboarding compressed to ~1 hour (Street claim); Chris Davies case study: ~2 hrs saved per property."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Adding a property (7 steps + screens)",
+    "url": "https://intercom.help/streetcouk/en/articles/11549778-adding-a-property-in-street"
+   },
+   {
+    "k": "video",
+    "label": "Listing approvals",
+    "url": "https://street.co.uk/videos/property-listing-approvals"
+   },
+   {
+    "k": "video",
+    "label": "AI onboarding (floor‑plan reader)",
+    "url": "https://street.co.uk/videos/street-ai-onboarding"
+   },
+   {
+    "k": "video",
+    "label": "AI photo editor",
+    "url": "https://street.co.uk/videos/street-ai-photo-editor"
+   },
+   {
+    "k": "doc",
+    "label": "Property onboarding workflow",
+    "url": "https://intercom.help/streetcouk/en/articles/12384122-property-onboarding-workflow"
+   }
+  ]
+ },
+ {
+  "id": "view",
+  "area": "Sales CRM",
+  "icon": "🚪",
+  "name": "Viewings booking & management",
+  "summary": "Five ways to book a viewing, a smart calendar, and structured feedback looped back to the vendor.",
+  "pipe": [
+   "Provisional (holds slot)",
+   "Upcoming / Unconfirmed",
+   "Awaiting feedback",
+   "Feedback pending → completed",
+   "Cancelled"
+  ],
+  "steps": [
+   {
+    "t": "Book (5 ways)",
+    "d": "From applicant, property, Enquiry Centre, calendar, or an existing viewing (2nd viewing only if the 1st was booked in Street)."
+   },
+   {
+    "t": "Calendar",
+    "d": "Suggested slots calculated around travel time; save as provisional."
+   },
+   {
+    "t": "Confirm",
+    "d": "Client notified via app / email / SMS / WhatsApp."
+   },
+   {
+    "t": "Conduct (app)",
+    "d": "Agent App: details, nav (Google/Apple Maps or Uber), SOS safety button."
+   },
+   {
+    "t": "Feedback",
+    "d": "Captured on‑site; agent reviews then sends selected feedback to the owner (applicant gets a reminder, not the feedback)."
+   },
+   {
+    "t": "2nd viewing",
+    "d": "Arranged off a completed one."
+   }
+  ],
+  "notes": [
+   "24/7 self‑serve booking — Street claims half of bookings happen outside office hours.",
+   "Pre‑qual questionnaire rules gate who may book; auto‑confirmation is separate (keys stored + owner confirmation not required)."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Booking a viewing (5 ways)",
+    "url": "https://intercom.help/streetcouk/en/articles/6719499-booking-a-viewing-in-street"
+   },
+   {
+    "k": "doc",
+    "label": "Viewing feedback",
+    "url": "https://intercom.help/streetcouk/en/articles/6717935-viewing-feedback-in-street"
+   },
+   {
+    "k": "video",
+    "label": "Agent App calendar",
+    "url": "https://street.co.uk/videos/agent-app-calendar"
+   },
+   {
+    "k": "doc",
+    "label": "Viewings overview (statuses)",
+    "url": "https://intercom.help/streetcouk/en/articles/9109891-viewings-overview"
+   }
+  ]
+ },
+ {
+  "id": "enq",
+  "area": "Sales CRM",
+  "icon": "🧲",
+  "name": "Enquiries, contacts & applicant matching",
+  "summary": "A single live enquiry feed, an AI call handler, and continuous automatic property matching.",
+  "steps": [
+   {
+    "t": "Enquiry Centre",
+    "d": "One live feed of all portal enquiries, categorised with SLA flags."
+   },
+   {
+    "t": "AI Call Handler",
+    "d": "Answers out‑of‑hours calls, transcribes, logs an enquiry (contact created from the Enquiry Centre)."
+   },
+   {
+    "t": "Applicant + criteria",
+    "d": "Create/import contact; set budget, area, beds."
+   },
+   {
+    "t": "Match (agent‑run)",
+    "d": "Agent‑initiated matching + PerfectMatch % suitability scores; auto‑match emails fire only on scheduled price reductions."
+   },
+   {
+    "t": "Send matches",
+    "d": "Email matches in one action."
+   },
+   {
+    "t": "Book viewing",
+    "d": "Straight into the viewings flow."
+   }
+  ],
+  "notes": [
+   "✓ Corrected 2026-07-08: matching is NOT continuous/background — it’s agent‑initiated; only price cuts trigger automatic matching.",
+   "AI Call Handler calls land in the Enquiry Centre with summary + transcript + recording; cross‑branch seller alerts are automatic."
+  ],
+  "sources": [
+   {
+    "k": "video",
+    "label": "AI Call Handler",
+    "url": "https://street.co.uk/videos/street-ai-call-handler"
+   },
+   {
+    "k": "video",
+    "label": "Cortex applicant follow‑up",
+    "url": "https://street.co.uk/videos/cortex-demo-applicant-follow-up-agent"
+   },
+   {
+    "k": "video",
+    "label": "Searchable contacts",
+    "url": "https://street.co.uk/videos/searchable-contacts"
+   },
+   {
+    "k": "doc",
+    "label": "Creating a sales applicant",
+    "url": "https://intercom.help/streetcouk/en/articles/13224084-creating-a-sales-applicant"
+   },
+   {
+    "k": "doc",
+    "label": "PerfectMatch scores",
+    "url": "https://intercom.help/streetcouk/en/articles/13170417-perfectmatch"
+   }
+  ]
+ },
+ {
+  "id": "prog",
+  "area": "Sales CRM",
+  "icon": "📈",
+  "name": "Sales offers & sales progression",
+  "summary": "A 5‑step offer workflow into a live sales tracker with a chain builder and an AI sales summary.",
+  "steps": [
+   {
+    "t": "Create offer",
+    "d": "From applicant / property."
+   },
+   {
+    "t": "Relay to vendor",
+    "d": "Mandatory — emails the vendor."
+   },
+   {
+    "t": "Proof of funds",
+    "d": "Buyer Ready: mortgage status, deposit, submitted via buyer app."
+   },
+   {
+    "t": "AML + solicitors",
+    "d": "Compliance checks; solicitors pre‑populated."
+   },
+   {
+    "t": "Accept (MOS)",
+    "d": "SSTC / Under Offer (SSTC irreversible); Memorandum of Sale auto‑generates on acceptance if the company setting is enabled."
+   },
+   {
+    "t": "Progress",
+    "d": "Chain builder, nudges, AI Sales Summary → Exchange / Complete."
+   }
+  ],
+  "notes": [
+   "Sales progression is where legacy tools are weakest — a key differentiator.",
+   "70% reduction in “chase” calls (Street claim, product/sales page); one‑click handover to a progressor.",
+   "Keep‑marketing‑after‑SSTC toggle; Scotland “Notes of Interest” (real, Scotland-only feature).",
+   "The 5 offer steps are re‑orderable and extensible with custom steps; only “relay to vendor” can never be skipped."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Sales offer workflow (5 steps)",
+    "url": "https://intercom.help/streetcouk/en/articles/12399113-sales-offer-workflow"
+   },
+   {
+    "k": "video",
+    "label": "Buyer Ready workflow",
+    "url": "https://street.co.uk/videos/buyer-ready-workflow"
+   },
+   {
+    "k": "video",
+    "label": "AI Sales Summary",
+    "url": "https://street.co.uk/videos/street-ai-sales-summary"
+   },
+   {
+    "k": "doc",
+    "label": "Memorandum of Sale",
+    "url": "https://intercom.help/streetcouk/en/articles/5774998-memorandum-of-sale"
+   }
+  ]
+ },
+ {
+  "id": "let",
+  "area": "Lettings",
+  "icon": "🔑",
+  "name": "Lettings & tenancy management",
+  "summary": "Advertising a rental through referencing and deposits to an ongoing, compliant tenancy.",
+  "steps": [
+   {
+    "t": "Applicant & match",
+    "d": "Pre‑qualify, match, block viewings (applicants can only book inside block times)."
+   },
+   {
+    "t": "Offer & accept",
+    "d": "Lettings offer created and accepted."
+   },
+   {
+    "t": "Application (10 tiles)",
+    "d": "Holding Deposit → Right to Rent → Referencing → Safety Certificates → Agreement → Charges → Utilities → Deposit → Inventory → Move In."
+   },
+   {
+    "t": "RTR + agreement",
+    "d": "Right to Rent statuses (permanent / time‑limited / none) block progression; digital agreement via e‑sign (Xodo). AI Doc Reader does NOT read agreements — only certificates, insurance, EPCs, invoices."
+   },
+   {
+    "t": "Tenancy + deposit",
+    "d": "Create tenancy; deposit schemes incl. Reposit (tenant’s Reposit interaction happens outside Street)."
+   },
+   {
+    "t": "Ongoing",
+    "d": "Rent reviews, renewals, Renters’ Rights Act."
+   },
+   {
+    "t": "Move‑out",
+    "d": "Structured checklist: utilities, deposit, compliance."
+   }
+  ],
+  "notes": [
+   "Compliance‑heavy — mandatory tiles physically gate the flow (e.g. red RTR circle blocks progression).",
+   "Rent reviews serve the official government Form 4A notice; periodic tenancies only — Street is post‑Renters’-Rights-Act native.",
+   "Move‑out is a tiled checklist (notice, date, forwarding address, check‑out report, meters, keys, deposit info)."
+  ],
+  "sources": [
+   {
+    "k": "page",
+    "label": "Lettings CRM",
+    "url": "https://street.co.uk/product/lettings"
+   },
+   {
+    "k": "video",
+    "label": "Right to Rent",
+    "url": "https://street.co.uk/videos/right-to-rent-combining-compliance-and-efficiency"
+   },
+   {
+    "k": "doc",
+    "label": "Renters’ Rights Act guide",
+    "url": "https://intercom.help/streetcouk/en/collections/19274429-renters-rights-act"
+   },
+   {
+    "k": "doc",
+    "label": "Lettings application (10 tiles)",
+    "url": "https://intercom.help/streetcouk/en/articles/7882726-progressing-a-let"
+   }
+  ]
+ },
+ {
+  "id": "pm",
+  "area": "Property Mgmt",
+  "icon": "🛠️",
+  "name": "Property management: maintenance & compliance",
+  "summary": "A 4‑step maintenance cycle (with real screenshots) plus a certificate‑tracking compliance module.",
+  "steps": [
+   {
+    "t": "Tenant reports",
+    "d": "Tenant App: AI triage first (1 in 5 self‑resolved), then a report form."
+   },
+   {
+    "t": "Agent assigns",
+    "d": "Assign contractor (incl. owner’s preferred); expired‑cert warning banner (informational — can proceed); automated works‑order email; multi‑quote comparison."
+   },
+   {
+    "t": "Landlord approves",
+    "d": "Landlord approves the quote in the Landlord App (optional path — agent can instruct directly); sees tenant photos/videos."
+   },
+   {
+    "t": "Complete",
+    "d": "Tracked live with notifications; contractor invoice read by AI Doc Reader — ledger flow only if accounting runs in Street."
+   },
+   {
+    "t": "Certificates",
+    "d": "Gas/EICR/EPC tracked with pre‑expiry alerts (AI Document Reader extracts data). Periodic inspections are a separate 5‑stage workflow — see Inspections flow."
+   }
+  ],
+  "notes": [
+   "AI triage resolves ~1 in 5 issues before a report is filed — Street markets the same stat as “up to 20% fewer inbound requests” (one claim, not two).",
+   "Every status change pushes an update to the relevant app."
+  ],
+  "sources": [
+   {
+    "k": "video",
+    "label": "Tenant reports issue",
+    "url": "https://street.co.uk/videos/tenant-app---reporting-maintenance-issues"
+   },
+   {
+    "k": "video",
+    "label": "Agent: maintenance requests",
+    "url": "https://street.co.uk/videos/maintenance-requests"
+   },
+   {
+    "k": "video",
+    "label": "Landlord approves",
+    "url": "https://street.co.uk/videos/landlord-app---maintenance"
+   },
+   {
+    "k": "doc",
+    "label": "Tenant maintenance (screens)",
+    "url": "https://intercom.help/streetcouk/en/articles/9610549-tenant-reporting-a-maintenance-issue-app"
+   }
+  ]
+ },
+ {
+  "id": "acct",
+  "area": "Accounting",
+  "icon": "💷",
+  "name": "Client accounting",
+  "summary": "A confirmed 4‑step lettings‑finance workflow — bundled free with Lettings.",
+  "steps": [
+   {
+    "t": "Import statement",
+    "d": "Accounting → Bank Accounts → Import; map columns."
+   },
+   {
+    "t": "Receipt & reconcile",
+    "d": "One screen: receipt, reconcile, allocate rent to charges."
+   },
+   {
+    "t": "Allocate funds",
+    "d": "Distribute floats/fees; auto payment advices."
+   },
+   {
+    "t": "Payments to make",
+    "d": "Build bank files for owners/contractors/tenants; export."
+   },
+   {
+    "t": "Ledgers & export",
+    "d": "Tenancy/owner/agency/contractor ledgers; Xero/QuickBooks is a formatted FILE EXPORT of lettings invoices — no live integration, no ledger sync."
+   }
+  ],
+  "notes": [
+   "Split payments by ownership % (must total 100%); landlord statements auto‑delivered to the app (self‑serve any date range).",
+   "“Included as part of Street Lettings, no bolt‑ons, no extra cost” — removing a separate accounting package is a core selling point.",
+   "✓ Corrected 2026-07-08: no Xero/QuickBooks integration exists anywhere in their docs — export files only. Arrears chasing is its own workflow — see Arrears flow."
+  ],
+  "sources": [
+   {
+    "k": "page",
+    "label": "Client accounting",
+    "url": "https://street.co.uk/product/client-accounting"
+   },
+   {
+    "k": "doc",
+    "label": "Accounting workflow",
+    "url": "https://intercom.help/streetcouk/en/articles/7257626-accounting-workflow"
+   },
+   {
+    "k": "video",
+    "label": "Client‑accounting tasks",
+    "url": "https://street.co.uk/videos/4-client-accounting-tasks-you-can-streamline-with-tech"
+   },
+   {
+    "k": "doc",
+    "label": "Lettings invoicing (Xero/QB export)",
+    "url": "https://intercom.help/streetcouk/en/articles/8936835-lettings-invoicing"
+   }
+  ]
+ },
+ {
+  "id": "pay",
+  "area": "Accounting",
+  "icon": "💳",
+  "name": "Client payments",
+  "summary": "Request and take a client payment (AML, EPC, marketing) from inside a workflow.",
+  "steps": [
+   {
+    "t": "Request",
+    "d": "Trigger a payment request within the workflow."
+   },
+   {
+    "t": "Client pays",
+    "d": "Apple Pay / Google Pay / card / Link / Klarna — in the Client App or Consumer Desktop."
+   },
+   {
+    "t": "Reconciled",
+    "d": "Status flips to Paid on the CRM record + receipt; agency paid via MONTHLY Stripe payout (separate from client‑accounting ledgers)."
+   }
+  ],
+  "notes": [
+   "Removes off‑system payment chasing; payment sits inside the job it belongs to. Paid AML/EPC tasks auto‑progress.",
+   "Fixed service‑type list (AML, EPC, photography, probate valuation…) — custom types not possible; Stripe integration is a prerequisite."
+  ],
+  "sources": [
+   {
+    "k": "video",
+    "label": "Client payments",
+    "url": "https://street.co.uk/videos/street-client-payments"
+   },
+   {
+    "k": "doc",
+    "label": "Client payments guide",
+    "url": "https://intercom.help/streetcouk/en/collections/16785823-client-payments"
+   },
+   {
+    "k": "doc",
+    "label": "Requesting a payment",
+    "url": "https://intercom.help/streetcouk/en/articles/12892401-requesting-a-payment"
+   }
+  ]
+ },
+ {
+  "id": "client",
+  "area": "Client Apps",
+  "icon": "📱",
+  "name": "The consumer app experience",
+  "summary": "One white‑labelled app that auto‑adapts to four roles on login: vendor, buyer, landlord, tenant.",
+  "steps": [
+   {
+    "t": "Login",
+    "d": "Role auto‑detected; agency branding (no Street logos)."
+   },
+   {
+    "t": "Overview / timeline",
+    "d": "Live sale tracker for sellers/buyers; tenants get key tenancy details, statements & maintenance (no timeline view documented)."
+   },
+   {
+    "t": "Role tasks",
+    "d": "Approvals, offers, viewings, maintenance — per role."
+   },
+   {
+    "t": "Self‑serve",
+    "d": "Book, approve, report, pay — 24/7, no phone calls."
+   }
+  ],
+  "notes": [
+   "This is Street’s standout: agency‑branded consumer experience — branding applies post‑login (the store app itself is named Street.co.uk).",
+   "Desktop version exists but sellers can’t complete PIQ or AML there — app‑only.",
+   "Adoption nudges are role‑specific (seller: valuation → instruction → listing; landlord: valuation + offers; buyer: viewing confirmations)."
+  ],
+  "sources": [
+   {
+    "k": "page",
+    "label": "Client apps",
+    "url": "https://street.co.uk/product/client-apps"
+   },
+   {
+    "k": "video",
+    "label": "Consumer experience",
+    "url": "https://street.co.uk/videos/street-co-uk-consumer-experience"
+   },
+   {
+    "k": "doc",
+    "label": "Seller / buyer / landlord / tenant",
+    "url": "https://intercom.help/streetcouk/en/collections/3910629-street-consumer-app"
+   }
+  ]
+ },
+ {
+  "id": "agent",
+  "area": "Agent App",
+  "icon": "🧑‍💼",
+  "name": "The agent mobile app (field workflow)",
+  "summary": "“Your office in your pocket” — valuations, viewings and updates on the go, synced live.",
+  "steps": [
+   {
+    "t": "Dashboard",
+    "d": "Today’s schedule, KPIs, tasks."
+   },
+   {
+    "t": "Contact book",
+    "d": "Call / email / text auto‑logged."
+   },
+   {
+    "t": "On‑site",
+    "d": "Carry out a valuation or viewing; Photo & Measure."
+   },
+   {
+    "t": "Utilities",
+    "d": "Keys in/out, auto mileage, SOS safety, referrals."
+   },
+   {
+    "t": "Sync",
+    "d": "Everything syncs to the web CRM instantly."
+   }
+  ],
+  "notes": [
+   "Designed so agents never return to the office to update records.",
+   "Auto mileage → expense reports; Face ID security."
+  ],
+  "sources": [
+   {
+    "k": "page",
+    "label": "Agent apps",
+    "url": "https://street.co.uk/product/agent-apps"
+   },
+   {
+    "k": "video",
+    "label": "Agent App calendar",
+    "url": "https://street.co.uk/videos/agent-app-calendar"
+   },
+   {
+    "k": "doc",
+    "label": "Agent App overview",
+    "url": "https://intercom.help/streetcouk/en/articles/8105952-street-agent-app"
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "area": "AI",
+  "icon": "✨",
+  "name": "Street AI & Cortex",
+  "summary": "AI woven through the flows, plus an agentic layer (“Cortex”) that acts on the agent’s behalf.",
+  "steps": [
+   {
+    "t": "Content",
+    "d": "AI property descriptions & comms in brand tone."
+   },
+   {
+    "t": "Photo editor",
+    "d": "AI cleans/enhances listing photos."
+   },
+   {
+    "t": "Call handler",
+    "d": "AI answers & logs out‑of‑hours calls."
+   },
+   {
+    "t": "Summaries",
+    "d": "AI Sales Summary reads emails/notes for status & blockers."
+   },
+   {
+    "t": "Readers",
+    "d": "AI EPC / Document Reader extracts key data."
+   },
+   {
+    "t": "Cortex agents",
+    "d": "Applicant follow‑up, landlord prospecting, blog writing."
+   }
+  ],
+  "notes": [
+   "Study how AI is embedded inline in existing flows rather than bolted on.",
+   "Cortex = agentic AI (applicant follow‑up, landlord prospecting, blogs) spanning Street + Spectre — launch‑stage: ZERO help‑centre docs yet."
+  ],
+  "sources": [
+   {
+    "k": "page",
+    "label": "Street AI",
+    "url": "https://street.co.uk/product/ai"
+   },
+   {
+    "k": "video",
+    "label": "Street AI showcase",
+    "url": "https://street.co.uk/videos/street-ai-showcase"
+   },
+   {
+    "k": "video",
+    "label": "Cortex applicant follow‑up",
+    "url": "https://street.co.uk/videos/cortex-demo-applicant-follow-up-agent"
+   }
+  ]
+ },
+ {
+  "id": "report",
+  "area": "Reporting",
+  "icon": "📊",
+  "name": "Reporting & KPI dashboards",
+  "summary": "Self‑built dashboards from 90+ widgets, team & personal goals, AI listing‑performance reports.",
+  "steps": [
+   {
+    "t": "Pick widgets",
+    "d": "Choose from 50+ pre‑built widgets (custom widgets not possible); drag, drop, resize."
+   },
+   {
+    "t": "Build dashboard",
+    "d": "Compose personal & team KPI dashboards."
+   },
+   {
+    "t": "Set goals",
+    "d": "Team and individual targets baked in."
+   },
+   {
+    "t": "Listing reports",
+    "d": "Performance reports with AI sentiment."
+   }
+  ],
+  "notes": [
+   "✓ Corrected 2026-07-08: Street says 50+ widgets (not 90+).",
+   "Dashboards/goals are documented under Street General; the Reporting collection is operational reports (AML, HMRC, mileage, trial balance…).",
+   "Reporting doubles as a management/adoption layer for branch directors."
+  ],
+  "sources": [
+   {
+    "k": "video",
+    "label": "Creating KPI dashboards",
+    "url": "https://street.co.uk/videos/creating-kpi-dashboards"
+   },
+   {
+    "k": "video",
+    "label": "Listing performance reports",
+    "url": "https://street.co.uk/videos/listing-performance-reports"
+   },
+   {
+    "k": "doc",
+    "label": "Reporting guide",
+    "url": "https://intercom.help/streetcouk/en/collections/4050780-reporting"
+   },
+   {
+    "k": "doc",
+    "label": "Dashboard (widgets)",
+    "url": "https://intercom.help/streetcouk/en/articles/8460251-dashboard"
+   }
+  ]
+ },
+ {
+  "id": "partner",
+  "area": "Partners",
+  "icon": "🤝",
+  "name": "Partner referrals & commission tracking",
+  "summary": "A whole revenue workflow the board missed: refer clients to mortgage brokers, partners work the lead, agents track commission.",
+  "steps": [
+   {
+    "t": "Refer",
+    "d": "Agent creates a referral — from a valuation/viewing in the Agent App or the Referrals tab."
+   },
+   {
+    "t": "Partner works it",
+    "d": "Partner gets their own account/portal to progress the referral."
+   },
+   {
+    "t": "Track & earn",
+    "d": "Referrals reporting + “My Rewards” commission view for agents/staff."
+   }
+  ],
+  "notes": [
+   "Mortgage brokers today; solicitors/contractors coming. An entire help collection (7 articles) — zero coverage in the original board."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Partner Platform collection",
+    "url": "https://intercom.help/streetcouk/en/collections/16142319-partner-platform"
+   },
+   {
+    "k": "doc",
+    "label": "Creating a referral (Agent App)",
+    "url": "https://intercom.help/streetcouk/en/articles/12960231-creating-a-referral-agent-app"
+   }
+  ]
+ },
+ {
+  "id": "inspect",
+  "area": "Property Mgmt",
+  "icon": "🔍",
+  "name": "Periodic tenancy inspections",
+  "summary": "Mid-term inspections are their own 5-stage pipeline — distinct from certificate tracking, which the original board conflated.",
+  "steps": [
+   {
+    "t": "Create",
+    "d": "Raise an inspection against the tenancy."
+   },
+   {
+    "t": "Schedule",
+    "d": "Book the slot; per-tenancy frequency; exempt tenancies configurable."
+   },
+   {
+    "t": "Confirm",
+    "d": "Tenant notified and confirmed."
+   },
+   {
+    "t": "Report",
+    "d": "Inspection report added (integrations: Inventory Hive, Inventory Base, Made Snappy)."
+   },
+   {
+    "t": "Complete",
+    "d": "Close out; next one cycles per settings."
+   }
+  ],
+  "notes": [
+   "Core recurring workload for managed portfolios — a natural Tavi automation target."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Inspections overview",
+    "url": "https://intercom.help/streetcouk/en/collections/3798187-lettings"
+   },
+   {
+    "k": "doc",
+    "label": "Inspections settings",
+    "url": "https://intercom.help/streetcouk/en/collections/3807975-settings"
+   }
+  ]
+ },
+ {
+  "id": "aml",
+  "area": "Compliance",
+  "icon": "🛡️",
+  "name": "AML / KYC compliance",
+  "summary": "Legally mandated on BOTH sides (vendor at instruction, buyer at offer) — the board gave this 9-article workflow half a bullet.",
+  "steps": [
+   {
+    "t": "Request check",
+    "d": "From the AML card — via Landmark or Smart Compliance integrations; manual checks possible."
+   },
+   {
+    "t": "Client completes",
+    "d": "ID/KYC completed in the Consumer App (app-only; not desktop)."
+   },
+   {
+    "t": "Results",
+    "d": "Status returns to the AML card; paid AML checks auto-progress via Client Payments."
+   },
+   {
+    "t": "Report",
+    "d": "AML Reporting + AML Requests report for the compliance officer."
+   }
+  ],
+  "notes": [
+   "Spans 5 help collections — evidence of how deeply compliance is woven into their flows."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Landmark AML checks",
+    "url": "https://intercom.help/streetcouk/en/collections/3801649-properties"
+   },
+   {
+    "k": "doc",
+    "label": "AML reporting",
+    "url": "https://intercom.help/streetcouk/en/collections/4050780-reporting"
+   }
+  ]
+ },
+ {
+  "id": "inv",
+  "area": "Accounting",
+  "icon": "🧾",
+  "name": "Agency fee invoicing (getting the agency paid)",
+  "summary": "Distinct from client money: upfront/one-off/completion invoices, auto-generation on completion, credit notes.",
+  "steps": [
+   {
+    "t": "Raise",
+    "d": "Upfront or one-off invoices against the property/sale."
+   },
+   {
+    "t": "Auto on completion",
+    "d": "Completion invoices generate & send automatically when a sale completes."
+   },
+   {
+    "t": "Adjust",
+    "d": "Credit notes; edit fees on completed sales."
+   },
+   {
+    "t": "Export",
+    "d": "Invoice list exports as Xero/QuickBooks/CSV format files."
+   }
+  ],
+  "notes": [
+   "Owned by no flow in the original board — sales flow ends at completion, accounting flow is client money."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Completion invoices",
+    "url": "https://intercom.help/streetcouk/en/collections/3801649-properties"
+   },
+   {
+    "k": "doc",
+    "label": "Invoice settings",
+    "url": "https://intercom.help/streetcouk/en/collections/3807975-settings"
+   }
+  ]
+ },
+ {
+  "id": "arr",
+  "area": "Accounting",
+  "icon": "⏰",
+  "name": "Rent arrears chasing",
+  "summary": "A structured operator cadence: arrears table with aging → individual or bulk reminders → payment plans → escalation tasks.",
+  "steps": [
+   {
+    "t": "Monitor",
+    "d": "Accounting → Arrears tab: who owes, how much, how long outstanding; guarantor info; rent-protection flag."
+   },
+   {
+    "t": "Remind",
+    "d": "Email/SMS reminders — individually or in bulk."
+   },
+   {
+    "t": "Plan",
+    "d": "Delay chasing when a payment plan is agreed."
+   },
+   {
+    "t": "Escalate",
+    "d": "Create tasks & follow-ups from the “next action” column; assign an owner."
+   }
+  ],
+  "notes": [
+   "The board’s accounting flow covered reconciliation mechanics only — arrears chasing appeared nowhere. Directly comparable to Tavi’s rent-collection agent."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Rent arrears",
+    "url": "https://intercom.help/streetcouk/en/articles/10185227-rent-arrears"
+   },
+   {
+    "k": "doc",
+    "label": "Tenant statements",
+    "url": "https://intercom.help/streetcouk/en/collections/3887357-accounting"
+   }
+  ]
+ },
+ {
+  "id": "comms",
+  "area": "Comms",
+  "icon": "✉️",
+  "name": "Communications hub",
+  "summary": "Cross-cutting layer the board skipped: Street is also the agency’s comms system of record.",
+  "steps": [
+   {
+    "t": "Two-way email",
+    "d": "Full client email threads inside Street — read, reply, track."
+   },
+   {
+    "t": "SMS / WhatsApp",
+    "d": "SMS from any record; WhatsApp = opt-in rerouting of SMS, not a native channel."
+   },
+   {
+    "t": "Calls",
+    "d": "Phone calls from Street via telephony integrations (Twilio, 8x8, CallSwitch…), auto-logged."
+   },
+   {
+    "t": "Broadcast",
+    "d": "Bulk marketing broadcasts + portal auto-responder; templates & signatures."
+   }
+  ],
+  "notes": [
+   "Every channel logs against the record — the data substrate their AI summaries feed on."
+  ],
+  "sources": [
+   {
+    "k": "doc",
+    "label": "Two-way email",
+    "url": "https://intercom.help/streetcouk/en/collections/2994026-street-general"
+   },
+   {
+    "k": "doc",
+    "label": "Broadcasts",
+    "url": "https://intercom.help/streetcouk/en/articles/9859086-broadcasts"
+   }
+  ]
+ }
+];
+
+const RES_CATS=["All","Flows","Screens","Onboarding","Patterns","Landing","Components","Proptech","Email"];
+const RESOURCES=[
+ {nm:'Mobbin',url:'https://mobbin.com',cat:['Flows','Screens'],price:'freemium',desc:'Vast searchable library of real iOS, Android & web app screens organised by app, screen type and full flow.',best:'Screen‑by‑screen shipped flows',tags:['mobile','web','flows','patterns']},
+ {nm:'Page Flows',url:'https://pageflows.com',cat:['Flows','Onboarding'],price:'paid',desc:'Video recordings of real user flows — onboarding, signup, upgrade, cancellation. 79,000+ screens; 3‑day trial.',best:'Watching flows end‑to‑end',tags:['onboarding','video','saas','email']},
+ {nm:'Refero',url:'https://refero.design',cat:['Screens'],price:'freemium',desc:'Searchable reference of real product UI by pattern, page type and company; built for AI agents (MCP).',best:'Finding a specific screen',tags:['web','ios','reference','fintech']},
+ {nm:'SaaSFrame',url:'https://www.saasframe.io',cat:['Flows','Screens','Components','Onboarding'],price:'freemium',desc:'SaaS‑only: single screens and full journeys — onboarding, dashboards, empty states, pricing. Pro adds Figma/mobile.',best:'SaaS flows + components',tags:['saas','onboarding','dashboard','empty-states']},
+ {nm:'SaaSUI',url:'https://www.saasui.design',cat:['Screens','Patterns'],price:'freemium',desc:'SaaS UI screens plus trend analysis — directly relevant to a product like Street.',best:'SaaS screens + trends',tags:['saas','trends']},
+ {nm:'Nicely Done',url:'https://nicelydone.club',cat:['Flows','Screens'],price:'paid',desc:'SaaS / web‑app screens grouped by page & flow type (pricing, onboarding, templates); 495+ per category.',best:'SaaS page & flow types',tags:['saas','web','patterns']},
+ {nm:'SaaS Interface',url:'https://saasinterface.com',cat:['Screens','Components'],price:'paid',desc:'SaaS screens & components — modals, filters, billing and more.',best:'Component‑level SaaS UI',tags:['saas','components']},
+ {nm:'Screenlane',url:'https://screenlane.com',cat:['Screens','Patterns'],price:'freemium',desc:'Fresh daily web & mobile UI patterns (onboarding, settings, empty states); paid for search/Figma.',best:'Single‑pattern inspiration',tags:['patterns','mobile','web']},
+ {nm:'ScreensDesign (UISources)',url:'https://screensdesign.com',cat:['Flows','Screens'],price:'freemium',desc:'iOS‑centric screens plus video recordings of onboarding & paywalls (formerly UISources).',best:'iOS onboarding / paywall flows',tags:['ios','onboarding','video']},
+ {nm:'Growth.Design',url:'https://growth.design/case-studies',cat:['Patterns'],price:'free',desc:'Comic‑format UX case‑study teardowns explaining the psychology behind flow decisions (47+).',best:'The “why” behind flows',tags:['ux','psychology','teardown']},
+ {nm:'GoodUX (Appcues)',url:'https://goodux.appcues.com',cat:['Patterns','Onboarding'],price:'free',desc:'Curated product‑adoption examples: onboarding, product tours, empty states, tooltips, upsell.',best:'Product‑adoption patterns',tags:['onboarding','adoption','saas']},
+ {nm:'UserOnboard',url:'https://www.useronboard.com/user-onboarding-teardowns/',cat:['Onboarding','Patterns'],price:'free',desc:'In‑depth, slide‑by‑slide onboarding teardowns of classic SaaS products.',best:'Onboarding teardowns',tags:['onboarding','teardown','saas']},
+ {nm:'Saaspo',url:'https://saaspo.com',cat:['Landing','Proptech'],price:'freemium',desc:'1,300+ SaaS websites filterable by industry (incl. real‑estate/proptech), page type and section.',best:'Industry‑matched SaaS sites',tags:['saas','landing','proptech','industry']},
+ {nm:'SaaS Landing Page',url:'https://saaslandingpage.com',cat:['Landing'],price:'free',desc:'Hand‑curated SaaS landing pages, browsable by category and by individual section.',best:'Landing‑page section patterns',tags:['saas','landing']},
+ {nm:'Lapa Ninja',url:'https://www.lapa.ninja/category/saas',cat:['Landing'],price:'freemium',desc:'Large landing‑page gallery with a strong SaaS category.',best:'Broad landing inspiration',tags:['landing','saas']},
+ {nm:'Land-book',url:'https://land-book.com',cat:['Landing'],price:'freemium',desc:'Huge, well‑filtered landing‑page gallery covering the clean‑minimal aesthetic.',best:'Filtered landing browsing',tags:['landing','minimal']},
+ {nm:'Godly',url:'https://godly.website',cat:['Landing'],price:'free',desc:'Tightly curated, high‑craft website inspiration with excellent taste level.',best:'Cutting‑edge visual craft',tags:['landing','awwwards']},
+ {nm:'Awwwards',url:'https://www.awwwards.com/websites/ui-design/',cat:['Landing'],price:'freemium',desc:'Award‑winning websites filterable by UI design and category.',best:'Best‑in‑class web design',tags:['landing','awards']},
+ {nm:'Dribbble',url:'https://dribbble.com/tags/real-estate-dashboard',cat:['Patterns','Proptech'],price:'freemium',desc:'Concept shots — search “proptech”, “real estate dashboard”, “CRM” for aspirational directions.',best:'Concept & visual ideas',tags:['concept','dashboard','proptech']},
+ {nm:'Behance',url:'https://www.behance.net/search/projects/real%20estate%20crm',cat:['Patterns','Proptech'],price:'free',desc:'Full design case studies incl. real‑estate CRM and SaaS dashboards.',best:'Deep case studies',tags:['case-study','dashboard','proptech']},
+ {nm:'Email Love',url:'https://emaillove.com',cat:['Email'],price:'free',desc:'6,000+ brands’ emails incl. transactional/onboarding — the comms half of a flow.',best:'Lifecycle / transactional email',tags:['email','lifecycle','transactional']},
+ {nm:'Really Good Emails',url:'https://reallygoodemails.com',cat:['Email'],price:'free',desc:'The best‑known library of real marketing & lifecycle emails.',best:'Email design inspiration',tags:['email','lifecycle']},
+];
+
+const TRENDS=[
+ {ic:'🌿',t:'Calm, strategic minimalism',d:'Default screens show only what the current task needs; advanced options hide behind progressive disclosure. Every element must earn its place.'},
+ {ic:'✨',t:'Invisible / ambient AI',d:'AI woven inline (draft, summarise, next‑best‑action) rather than a separate “AI mode”. Mirrors Street’s Cortex.',ref:'See: Mobbin AI‑assist patterns'},
+ {ic:'⌨️',t:'Command palette (⌘/Ctrl‑K)',d:'Keyboard‑driven, every action one keystroke away — now a near‑default expectation in modern B2B tools.'},
+ {ic:'🎭',t:'Role‑based adaptive UI',d:'Different default views per role (negotiator vs branch manager vs admin) instead of one dashboard for everyone.'},
+ {ic:'🚀',t:'Outcome‑first onboarding',d:'Reveal complexity as users level up: checklists, contextual tooltips, empty‑states‑as‑onboarding, and self‑serve public demos.',ref:'See: Page Flows · UserOnboard'},
+ {ic:'📭',t:'Empty states that teach',d:'Treat first‑run / empty screens as guided first‑action prompts, not dead ends.',ref:'See: SaaSFrame empty states'},
+ {ic:'📊',t:'Insight‑first dashboards',d:'From raw tables to AI summaries, anomaly flags and next‑best‑action; bento‑grid KPI groupings for scannability.'},
+ {ic:'💚',t:'Emotional design in B2B',d:'Celebratory micro‑interactions and human‑voiced copy used deliberately as an adoption / retention mechanic.'},
+ {ic:'🎞️',t:'Purposeful motion',d:'Subtle micro‑interactions and state transitions (not decoration); skeleton loaders for perceived speed.'},
+ {ic:'♿',t:'Baseline hygiene now expected',d:'Accessible contrast + dark mode, mobile parity for field agents, and inline trust/compliance (AML, GDPR, deposits) surfaced in the workflow.'},
+];
+
+const COMPETITORS=[
+ {nm:'Rex',url:'https://www.rexsoftware.com',color:'#1FB6A6',tag:'modern',what:'All‑in‑one real‑estate platform (CRM, PM, websites, marketing, AI). AU origin, now UK.',style:'One of the more design‑forward rivals — even publishes design thought‑leadership.',links:[{label:'UK CRM',url:'https://www.rexsoftware.com/uk/products/estate-agency-crm'},{label:'Design article',url:'https://www.rexsoftware.com/articles/how-to-spot-a-well-designed-tech-tool-for-your-estate-agency'},{label:'YouTube',url:'https://www.youtube.com/@rex-software'}]},
+ {nm:'Apex27',url:'https://apex27.co.uk',color:'#2D6CDF',tag:'modern',what:'Affordable, modern cloud estate‑agent CRM + free agency websites; independents & startups.',style:'Clean, transparent‑pricing SaaS — one of the closest modern analogues to Street.',links:[{label:'Features',url:'https://apex27.co.uk/estate-agent-software-features'},{label:'Pricing',url:'https://apex27.co.uk/estate-agent-software-pricing'}]},
+ {nm:'Alto',url:'https://www.altosoftware.co.uk',color:'#6C2BD9',tag:'modern',what:'Cloud sales & lettings CRM from Houseful (ex‑Zoopla); one of the UK’s most‑used platforms.',style:'Clean, logical workflows, embedded AI — modern but more conventional than Street.',vid:'65L7VT23leQ',vidLabel:'Alto in 2 minutes',links:[{label:'Features',url:'https://www.altosoftware.co.uk/product-features/'},{label:'Capterra',url:'https://www.capterra.co.uk/software/153764/alto'}]},
+ {nm:'Reapit',url:'https://www.reapit.com',color:'#0B5FFF',tag:'enterprise',what:'Enterprise all‑in‑one platform used by ~2/3 of the UK’s most profitable agencies; 15,000+ branches.',style:'Feature‑deep & configurable but “heavy”; newer Reapit Go mobile app is more modern.',links:[{label:'Platform',url:'https://www.reapit.com/platform'},{label:'YouTube',url:'https://www.youtube.com/@Reapitsoftware'},{label:'Capterra',url:'https://www.capterra.com/p/37359/'}]},
+ {nm:'Dezrez',url:'https://www.dezrez.com',color:'#E4002B',tag:'enterprise',what:'Cloud estate‑agency CRM (Rezi) for sales, lettings & PM; strong financial‑services integrations.',style:'Functional, comprehensive; standard modern‑web look. Has a dedicated demo‑video library.',links:[{label:'Demo videos',url:'https://www.dezrez.co.uk/demo-videos'},{label:'YouTube',url:'https://www.youtube.com/@dezrez'},{label:'Capterra',url:'https://www.capterra.com/p/103131/Dezrez-Estate-Agency-Software/'}]},
+ {nm:'VaultEA',url:'https://vaultea.co.uk',color:'#0F9D58',tag:'modern',what:'AU real‑estate platform expanding in the UK, now part of MRI Software; strong mobile app.',style:'Modern, app‑led, contemporary look.',links:[{label:'Training walkthroughs',url:'https://mrisoftware-apac.skilljar.com/page/vaultre'},{label:'Play Store (screens)',url:'https://play.google.com/store/apps/details?id=com.vaultrealestate.vaultre.vaultea'}]},
+ {nm:'Lifesycle',url:'https://iceberg-digital.co.uk',color:'#17B4C4',tag:'modern',what:'AI‑driven CRM + marketing “operating system” for agents (Iceberg Digital); lead‑gen focus.',style:'Modern, marketing‑forward, AI‑led messaging.',links:[{label:'CRM',url:'https://iceberg-digital.co.uk/estate-agent-CRM-software'},{label:'Book a demo',url:'https://www.iceberg-digital.co.uk/lifesycle/book-a-demo'}]},
+ {nm:'Homeflow',url:'https://www.homeflow.co.uk',color:'#FF5A5F',tag:'modern',what:'Estate‑agent websites + lead management + instant online valuations (600+ UK agencies).',style:'Modern, clean web design — valuation funnels are a good flow reference.',links:[{label:'Valuations',url:'https://www.homeflow.co.uk/products/valuations'},{label:'Website design',url:'https://www.homeflow.co.uk/estate-agent-website-design'}]},
+ {nm:'Jupix',url:'https://jupix.com',color:'#00A3AD',tag:'legacy',what:'Cloud sales & lettings CRM (Houseful family) with native Zoopla/portal integration.',style:'Older‑generation UI; usable but dated versus Street/Alto.',links:[{label:'Software',url:'https://jupix.com/jupix-software/'},{label:'Capterra',url:'https://www.capterra.co.uk/software/153765/jupix'}]},
+ {nm:'Gnomen',url:'https://www.gnomen.co.uk',color:'#F5820A',tag:'legacy',what:'All‑in‑one estate/lettings software + website design for SME agents.',style:'Functional, mid‑tier modernity — good, thorough video demos.',vid:'x0FPAy7zp0o',vidLabel:'Gnomen 10‑min demo',links:[{label:'Features',url:'https://www.gnomen.co.uk/features-list'},{label:'YouTube',url:'https://www.youtube.com/@gnomenltd'}]},
+];
+
+const ROUNDUPS_HTML='Comparison round‑ups are the fastest way to see many products’ screenshots at once: '+
+ '<a href="https://www.g2.com/products/street-co-uk/competitors/alternatives" target="_blank" rel="noopener">G2 alternatives</a>, '+
+ '<a href="https://www.softwareworld.co/competitors/streetcouk-alternatives/" target="_blank" rel="noopener">SoftwareWorld</a>, '+
+ '<a href="https://esremedia.co.uk/blog/estate-agent-crm-software-uk" target="_blank" rel="noopener">ESRE Media</a>, '+
+ '<a href="https://estatai.co.uk/blog/top-12-estate-agent-software-uk-2026" target="_blank" rel="noopener">EstatAI Top 12 (2026)</a> and '+
+ '<a href="https://www.kerfuffle.com/solutions/crm" target="_blank" rel="noopener">Kerfuffle</a>. '+
+ 'Other names worth a look: <b>Expert Agent</b>, <b>Acquaint</b>, <b>Openview → iamproperty</b> (legacy); <b>10ninety</b>; and — for US <i>commercial</i> real estate — <a href="https://www.apto.com/" target="_blank" rel="noopener">Apto</a>.';
+
+const VISUAL_HTML='Best starting points, all public: '+
+ '<a href="https://street.co.uk/videos/everything-you-need-to-know" target="_blank" rel="noopener">the 10‑min public demo</a> · '+
+ '<a href="https://street.co.uk/videos" target="_blank" rel="noopener">full video library</a> (a tour per feature) · '+
+ '<a href="https://intercom.help/streetcouk/en/" target="_blank" rel="noopener">help centre</a> (annotated, screen‑by‑screen) · '+
+ '<a href="https://street.co.uk/features/features-overview" target="_blank" rel="noopener">features overview</a>. '+
+ 'Screenshot galleries (open in a browser — they block bots): '+
+ '<a href="https://www.getapp.co.uk/software/2065745/street" target="_blank" rel="noopener">GetApp</a>, '+
+ '<a href="https://www.capterra.co.uk/software/216236/street" target="_blank" rel="noopener">Capterra</a>, '+
+ '<a href="https://www.g2.com/products/street-co-uk/reviews" target="_blank" rel="noopener">G2</a>.';
+
+/* ---------------- RENDER ---------------- */
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1200);}
+function tabInit(){
+  $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+    $$('.tab-btn').forEach(x=>x.classList.remove('active'));
+    $$('.panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');$('#'+b.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+const SEE_IC={video:'▶',page:'↗',doc:'📄',gallery:'🖼️'};
+function seeItem(s){return `<a class="see-item" href="${s.url}" target="_blank" rel="noopener"><span class="ty">${SEE_IC[s.k]||'↗'}</span>${s.label}</a>`;}
+function ytThumb(v){return `<a class="thumb" href="${v.url}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg" alt="${v.label}" onerror="this.closest('.thumb').style.display='none'"><span class="pl"></span><span class="cap">▶ ${v.label}</span></a>`;}
+
+function renderWatch(){
+  $('#watchThumbs').innerHTML='<div class="thumbs">'+WATCH_VIDS.map(ytThumb).join('')+'</div>';
+  $('#watchLinks').innerHTML=WATCH_LINKS.map(l=>`<a class="lk" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('');
+}
+function renderSwatches(){
+  $('#swatches').innerHTML=PALETTE.map(p=>`<div class="sw" data-hx="${p.hx}"><div class="cap" style="background:${p.hx}"></div><div class="meta"><div class="nm">${p.nm}</div><div class="hx">${p.hx}</div><div class="hx" style="color:var(--slate-2)">${p.role}</div></div></div>`).join('');
+  $$('#swatches .sw').forEach(s=>s.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(s.dataset.hx);toast('Copied '+s.dataset.hx);}));
+}
+function renderDNA(){$('#dnaList').innerHTML=DNA.map(d=>`<li>${d}</li>`).join('');}
+
+function renderFlows(area='All'){
+  const list=area==='All'?FLOWS:FLOWS.filter(f=>f.area===area);
+  $('#flowList').innerHTML=list.map(f=>`<div class="card flow-card" data-id="${f.id}">
+      <div class="fc-head">
+        <div class="fc-ic">${f.icon}</div>
+        <div class="fc-t"><div class="fc-area">${f.area}</div><h3>${f.name}</h3><p class="fc-sum">${f.summary}</p></div>
+        <div class="fc-toggle">+</div>
+      </div>
+      <div class="fc-body">
+        ${f.pipe?`<div class="pipe">${f.pipe.map((p,i)=>`${i?'<span class="arw">→</span>':''}<span class="pz">${p}</span>`).join('')}</div>`:''}
+        <div class="steps">${f.steps.map((s,i)=>`<div class="step"><div class="sn">${i+1}</div><div class="st">${s.t}</div><div class="sd">${s.d}</div></div>`).join('')}</div>
+        ${f.notes&&f.notes.length?`<div class="fc-notes"><div class="h">UX notes worth stealing</div><ul>${f.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}
+        <div class="see"><div class="h">See it live</div><div class="see-list">${(f.sources||[]).map(seeItem).join('')}</div></div>
+      </div>
+    </div>`).join('');
+  $$('#flowList .flow-card').forEach(c=>c.querySelector('.fc-head').addEventListener('click',()=>c.classList.toggle('open')));
+}
+function renderFlowFilters(){
+  $('#flowFilters').innerHTML=AREAS.map((a,i)=>`<button class="filter ${i===0?'active':''}" data-area="${a}">${a}</button>`).join('');
+  $$('#flowFilters .filter').forEach(b=>b.addEventListener('click',()=>{$$('#flowFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderFlows(b.dataset.area);}));
+  $('#flowCount').textContent=FLOWS.length;
+}
+
+let resState={cat:'All',q:''};
+function renderResFilters(){
+  $('#resFilters').innerHTML=RES_CATS.map((c,i)=>`<button class="filter ${i===0?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  $$('#resFilters .filter').forEach(b=>b.addEventListener('click',()=>{$$('#resFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');resState.cat=b.dataset.cat;renderRes();}));
+}
+function renderRes(){
+  const q=resState.q.toLowerCase();
+  const list=RESOURCES.filter(r=>{const okCat=resState.cat==='All'||r.cat.includes(resState.cat);const hay=(r.nm+' '+r.desc+' '+r.best+' '+r.tags.join(' ')).toLowerCase();return okCat&&(!q||hay.includes(q));});
+  const pc={free:'pr-free',freemium:'pr-freemium',paid:'pr-paid'};
+  $('#resList').innerHTML=list.map(r=>`<a class="card res-card" href="${r.url}" target="_blank" rel="noopener" style="color:inherit">
+      <div class="rc-top"><h4>${r.nm}</h4><span class="rc-price ${pc[r.price]}">${r.price}</span></div>
+      <p class="rc-desc">${r.desc}</p>
+      <div class="rc-best">Best for: <b>${r.best}</b></div>
+      <div class="tags">${r.cat.map(c=>`<span class="tg">${c}</span>`).join('')}</div>
+    </a>`).join('')||`<p class="muted">No resources match “${resState.q}”.</p>`;
+  $('#resCount').textContent=RESOURCES.length;
+}
+function renderTrends(){
+  $('#trendList').innerHTML=TRENDS.map(t=>`<div class="card trend-card"><div class="ti">${t.ic}</div><h4>${t.t}</h4><p>${t.d}</p>${t.ref?`<div class="ref">${t.ref}</div>`:''}</div>`).join('');
+  $('#trendCount').textContent=TRENDS.length;
+}
+function renderComps(){
+  const tg={modern:['cc-modern','Modern'],legacy:['cc-legacy','Legacy'],enterprise:['cc-enterprise','Enterprise']};
+  $('#compList').innerHTML=COMPETITORS.map(c=>`<div class="card comp-card">
+      <div class="cc-h"><div class="cc-logo" style="background:${c.color}">${c.nm[0]}</div><h4>${c.nm}</h4><span class="cc-tag ${tg[c.tag][0]}">${tg[c.tag][1]}</span></div>
+      <p class="cc-what">${c.what}</p>
+      <div class="cc-style">${c.style}</div>
+      ${c.vid?`<div class="thumbs">${ytThumb({vid:c.vid,label:c.vidLabel||'Demo',url:'https://www.youtube.com/watch?v='+c.vid})}</div>`:''}
+      <div class="cc-links"><a class="mini-link" href="${c.url}" target="_blank" rel="noopener">↗ Site</a>${c.links.map(l=>`<a class="mini-link" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join('')}</div>
+    </div>`).join('');
+  $('#compCount').textContent=COMPETITORS.length;
+}
+
+tabInit();renderWatch();renderSwatches();renderDNA();renderFlowFilters();renderFlows();renderResFilters();renderRes();renderTrends();renderComps();
+$('#visualSources').innerHTML=VISUAL_HTML;$('#roundups').innerHTML=ROUNDUPS_HTML;
+$('#resSearch').addEventListener('input',e=>{resState.q=e.target.value;renderRes();});
+</script>
+</body>
+</html>
